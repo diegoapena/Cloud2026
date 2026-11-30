@@ -1,0 +1,54 @@
+{
+  "Items": [
+    {
+      "key": "inventario",
+      "value": {
+        "heroes": [],
+        "objetos": [],
+        "version": 1
+      },
+      "writeLock": "7baecbea78d1f05e774dacd126c1c694",
+      "modified": {
+        "date": "2026-11-30T06:02:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    },
+    {
+      "key": "operaciones",
+      "value": [],
+      "writeLock": "7cc327532f823886e23875d2f9399714",
+      "modified": {
+        "date": "2026-11-30T06:02:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    },
+    {
+      "key": "saldos",
+      "value": {
+        "monedas": [
+          {
+            "cantidad": 500,
+            "id": "ORO"
+          },
+          {
+            "cantidad": 10,
+            "id": "GEMAS"
+          }
+        ],
+        "version": 1
+      },
+      "writeLock": "88cc59d17dc4ade613c07f8ab1f37e43",
+      "modified": {
+        "date": "2026-11-30T06:02:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    }
+  ],
+  "Next": null
+}

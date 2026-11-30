@@ -2,4 +2,6 @@
 obj/
 bin/
 .idea/
-
+!/Tienda.sln
+!/Project/Tienda.csproj
+!/TestProject/TestProject.csproj

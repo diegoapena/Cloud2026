@@ -64,25 +64,40 @@ namespace Cloud2026.Core
 
         private async void Start()
         {
+            if (authService == null)
+                return;
+
+            await authService.InitializeAsync();
+            authService.OnSignedIn += CargarServiciosDeJugador;
+            authService.OnSignedOut += economiaService.LimpiarEstado;
+            OnServicesReady?.Invoke();
+
+            if (authService.IsSignedIn)
+                CargarServiciosDeJugador(authService.PlayerId);
+            else if (autoLoginAnonymous)
+                await authService.SignInAnonymouslyAsync();
+        }
+
+        private async void CargarServiciosDeJugador(string playerId)
+        {
+            if (remoteConfigService != null)
+                await remoteConfigService.InicializarYDescargar();
+            if (this != null && authService.IsSignedIn && authService.PlayerId == playerId)
+                await economiaService.CargarEconomia();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance != this)
+                return;
+
             if (authService != null)
             {
-                await authService.InitializeAsync();
-                OnServicesReady?.Invoke();
-
-                if (autoLoginAnonymous && !authService.IsSignedIn)
-                {
-                    await authService.SignInAnonymouslyAsync();
-                }
-
-                if (remoteConfigService != null && authService.IsSignedIn)
-                {
-                    await remoteConfigService.InicializarYDescargar();
-                }
+                authService.OnSignedIn -= CargarServiciosDeJugador;
                 if (economiaService != null)
-                {
-                    await economiaService.CargarEconomia();
-                }
+                    authService.OnSignedOut -= economiaService.LimpiarEstado;
             }
+            Instance = null;
         }
 
         private void EnsureServicesAssigned()

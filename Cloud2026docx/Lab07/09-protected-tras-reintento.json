@@ -1,0 +1,70 @@
+{
+  "Items": [
+    {
+      "key": "inventario",
+      "value": {
+        "heroes": [
+          "HEROE_GUERRERO"
+        ],
+        "objetos": [],
+        "version": 1
+      },
+      "writeLock": "23375a0d186dbee5df9372cd587c50f7",
+      "modified": {
+        "date": "2026-11-30T06:05:46Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    },
+    {
+      "key": "operaciones",
+      "value": [
+        {
+          "Id": "c03513f8-1f08-4666-8533-be386d32e60d",
+          "IdCompra": "COMPRA_GUERRERO",
+          "Resultado": {
+            "Exito": true,
+            "Item": "HEROE_GUERRERO",
+            "Mensaje": "Compra confirmada.",
+            "Moneda": "ORO",
+            "Reintentar": false,
+            "Repetida": false,
+            "Saldo": 0
+          }
+        }
+      ],
+      "writeLock": "372edcf2c2ed7a448ba2d24cd9795a94",
+      "modified": {
+        "date": "2026-11-30T06:05:46Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    },
+    {
+      "key": "saldos",
+      "value": {
+        "monedas": [
+          {
+            "cantidad": 0,
+            "id": "ORO"
+          },
+          {
+            "cantidad": 10,
+            "id": "GEMAS"
+          }
+        ],
+        "version": 1
+      },
+      "writeLock": "0d7e81645e3c7c0e0cc40db0585b4ea9",
+      "modified": {
+        "date": "2026-11-30T06:05:46Z"
+      },
+      "created": {
+        "date": "2026-11-30T06:02:27Z"
+      }
+    }
+  ],
+  "Next": null
+}

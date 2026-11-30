@@ -1,0 +1,17 @@
+  Tienda -> G:\ProyectosUnity\Cloud2026\Tienda\Project\bin\Debug\net9.0\Tienda.dll
+  TestProject -> G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll
+Serie de pruebas para G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll (.NETCoreApp,Version=v9.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll
+   NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+  Correctas CompraDebitaYEntregaElHeroe [92 ms]
+  Correctas ConservaLasUltimasVeinteOperaciones [2 ms]
+  Correctas FondosInsuficientesConservanElEstado [9 ms]
+  Correctas ReintentoDevuelveLaRespuestaOriginalYRechazaOtroProducto [2 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 4
+     Correcto: 4
+ Tiempo total: 2.2966 Segundos
