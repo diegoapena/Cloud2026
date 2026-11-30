@@ -43,6 +43,12 @@ namespace Cloud2026.Services
             public string PlayerId { get; set; }
         }
 
+        private void Start()
+        {
+            if (textoEconomia != null)
+                gameObject.AddComponent<ReproductorCombate>().Configurar(textoEconomia, this);
+        }
+
         public async Task CargarEconomia()
         {
             if (ocupado || !AuthenticationService.Instance.IsSignedIn)

@@ -1,0 +1,7 @@
+Deploying files...
+Deploying Remote Config Files...
+No content deployed
+
+Failed to deploy:
+    'G:\ProyectosUnity\Cloud2026\Tienda\S08-rivales-npc.rc' - Status: Failed to deploy - GetAllConfigsFromEnvironmentAsync failed
+

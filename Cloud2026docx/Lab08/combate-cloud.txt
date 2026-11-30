@@ -1,0 +1,11 @@
+Jugador de prueba: ZLn6oEnGz9vna3IQvR5PCheWlez5
+Rival: bandidos
+Semilla: 1505679733
+Resultado: Victoria
+Acciones: 19
+Vida inicial del Guerrero: 140
+Premio: 150 ORO
+Saldo final: 150 ORO
+Repetición: True
+Battle log idéntico: True
+Cloud Save y write locks iguales después de repetir: True

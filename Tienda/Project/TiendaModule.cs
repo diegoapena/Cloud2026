@@ -11,7 +11,7 @@ using Unity.Services.CloudSave.Model;
 
 namespace Tienda;
 
-public sealed class TiendaModule(IGameApiClient api)
+public sealed partial class TiendaModule(IGameApiClient api)
 {
     private const string Saldos = "saldos";
     private const string Inventario = "inventario";

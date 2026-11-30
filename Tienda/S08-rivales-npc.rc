@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
+  "entries": {
+    "rivales_npc": {
+      "rivales": [
+        { "id": "bandidos", "oro": 150, "trofeos": 5, "equipo": [
+          { "id": "bandido", "vida": 80, "ataque": 12, "defensa": 4, "velocidad": 6 }
+        ] },
+        { "id": "cazadores", "oro": 300, "trofeos": 10, "equipo": [
+          { "id": "cazador", "vida": 100, "ataque": 17, "defensa": 8, "velocidad": 10 }
+        ] },
+        { "id": "guardia_real", "oro": 600, "trofeos": 20, "equipo": [
+          { "id": "guardia", "vida": 150, "ataque": 30, "defensa": 15, "velocidad": 12 },
+          { "id": "capitan", "vida": 180, "ataque": 34, "defensa": 18, "velocidad": 11 }
+        ] }
+      ]
+    }
+  }
+}
