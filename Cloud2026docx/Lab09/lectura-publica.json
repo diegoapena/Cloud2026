@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "key": "defensa",
+      "value": {
+        "actualizadaUtc": "2026-11-30T16:31:27.8210313Z",
+        "equipo": [
+          "HEROE_GUERRERO"
+        ],
+        "formacion": "orden_de_equipo",
+        "nivelCuenta": 19,
+        "nombre": "Bruno-db86e",
+        "trofeos": 0
+      },
+      "writeLock": "50fb68472755591198a28277028b5bb3",
+      "modified": {
+        "date": "2026-11-30T16:31:28Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:31:28Z"
+      }
+    },
+    {
+      "key": "nivel",
+      "value": 19,
+      "writeLock": "62205586e0dcfa76825156b6de60f3d1",
+      "modified": {
+        "date": "2026-11-30T16:31:28Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:31:28Z"
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

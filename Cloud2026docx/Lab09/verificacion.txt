@@ -1,0 +1,8 @@
+Defensas de prueba: Bruno 19, Carla 22, Diego 26 y Ana 20
+Lectura de Bruno desde Ana: 2 claves públicas verificadas
+Nivel 20, franja 18-22, candidatos: 5, consultas: 2, lecturas: 6
+Rivales encontrados.
+Defensa vacía: El rival tiene la defensa vacía: no se puede atacar.
+Combate PvP: Victoria, premio 200 ORO, acciones 97
+Nivel 80, franja 70-90, candidatos: 0, consultas: 6, lecturas: 5
+No hay rivales entre los niveles 70 y 90.

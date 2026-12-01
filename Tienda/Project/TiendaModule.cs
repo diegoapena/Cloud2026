@@ -50,7 +50,8 @@ public sealed partial class TiendaModule(IGameApiClient api)
         {
             new(Saldos, saldos),
             new(Inventario, new InventarioJugador(new(), new())),
-            new(Operaciones, new List<Operacion>())
+            new(Operaciones, new List<Operacion>()),
+            new(Perfil, new PerfilProgresion(1, 0, new()))
         });
         return true;
     }
@@ -86,6 +87,12 @@ public sealed partial class TiendaModule(IGameApiClient api)
         if (!resultado.Exito)
             return resultado;
 
+        if (item.id.StartsWith("HEROE_", StringComparison.Ordinal))
+        {
+            var niveles = inventario.nivelesHeroes ?? new List<NivelHeroe>();
+            if (niveles.All(h => h.id != item.id)) niveles.Add(new NivelHeroe(item.id));
+            inventario = inventario with { nivelesHeroes = niveles };
+        }
         RegistrarOperacion(operaciones, new Operacion(operacion, idCompra, resultado));
         try
         {
@@ -108,7 +115,7 @@ public sealed partial class TiendaModule(IGameApiClient api)
         var previa = operaciones.Find(o => o.Id == id);
         if (previa == null)
             return null;
-        return previa.IdCompra == idCompra
+        return previa.IdCompra == idCompra && previa.Resultado != null
             ? previa.Resultado with { Repetida = true }
             : ResultadoCompra.Rechazo("La operación pertenece a otra compra.");
     }
@@ -176,14 +183,14 @@ public sealed record MonedaCatalogo(string id, int inicial, int tope);
 public sealed record CompraCatalogo(string id, string cuestaMoneda, int cuestaCantidad, string entregaItem, int entregaCantidad);
 public sealed record ItemCatalogo(string id, bool apilable);
 public sealed record SaldosJugador(List<MonedaSaldo> monedas, int version = 1);
-public sealed record InventarioJugador(List<string> heroes, List<string> objetos, int version = 1);
+public sealed record InventarioJugador(List<string> heroes, List<string> objetos, int version = 1, List<NivelHeroe>? nivelesHeroes = null);
 public sealed class MonedaSaldo(string id, int cantidad)
 {
     public string id { get; } = id;
     public int cantidad { get; set; } = cantidad;
 }
 
-public sealed record Operacion(Guid Id, string IdCompra, ResultadoCompra Resultado);
+public sealed record Operacion(Guid Id, string IdCompra, ResultadoCompra? Resultado);
 public sealed record ResultadoCompra(
     bool Exito, bool Repetida, bool Reintentar, string Mensaje, int Saldo = 0, string Moneda = "", string Item = "")
 {

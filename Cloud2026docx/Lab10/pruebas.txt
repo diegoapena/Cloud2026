@@ -1,0 +1,61 @@
+G:\ProyectosUnity\Cloud2026\Tienda\Project\ModuleSetup.cs(11,42): warning CS0618: 'GameApiClient.Create()' está obsoleto: 'Use extension methods in ICloudCodeConfig interface instead. Register IGameApiClient in your Setup method using config.AddGameApiClient().' [G:\ProyectosUnity\Cloud2026\Tienda\Project\Tienda.csproj]
+  Tienda -> G:\ProyectosUnity\Cloud2026\Tienda\Project\bin\Debug\net9.0\Tienda.dll
+G:\ProyectosUnity\Cloud2026\Tienda\TestProject\ProgresionTests.cs(26,85): warning NUnit2009: The actual and the expected argument is the same 'ReglasProgresion.TirarBotin(cfg.botin, semilla)' (https://github.com/nunit/nunit.analyzers/tree/master/documentation/NUnit2009.md) [G:\ProyectosUnity\Cloud2026\Tienda\TestProject\TestProject.csproj]
+  TestProject -> G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll
+Serie de pruebas para G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll (.NETCoreApp,Version=v9.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in G:\ProyectosUnity\Cloud2026\Tienda\TestProject\bin\Debug\net9.0\TestProject.dll
+   NUnit3TestExecutor discovered 23 of 23 NUnit test cases using Current Discovery mode, Non-Explicit run
+Semilla 856593371 · victoria True · 19 acciones
+Turno 1 · HEROE_GUERRERO → bandido · daño 9 · vida 71
+Turno 1 · bandido → HEROE_GUERRERO · daño 3 · vida 137
+Turno 2 · HEROE_GUERRERO → bandido · daño 10 · vida 61
+Turno 2 · bandido → HEROE_GUERRERO · daño 5 · vida 132
+Turno 3 · HEROE_GUERRERO → bandido · daño 10 · vida 51
+Turno 3 · bandido → HEROE_GUERRERO · daño 4 · vida 128
+Turno 4 · HEROE_GUERRERO → bandido · daño 10 · vida 41
+Turno 4 · bandido → HEROE_GUERRERO · daño 2 · vida 126
+Turno 5 · HEROE_GUERRERO → bandido · daño 8 · vida 33
+Turno 5 · bandido → HEROE_GUERRERO · daño 1 · vida 125
+Turno 6 · HEROE_GUERRERO → bandido · daño 9 · vida 24
+Turno 6 · bandido → HEROE_GUERRERO · daño 5 · vida 120
+Turno 7 · HEROE_GUERRERO → bandido · daño 8 · vida 16
+Turno 7 · bandido → HEROE_GUERRERO · daño 2 · vida 118
+Turno 8 · HEROE_GUERRERO → bandido · daño 6 · vida 10
+Turno 8 · bandido → HEROE_GUERRERO · daño 5 · vida 113
+Turno 9 · HEROE_GUERRERO → bandido · daño 9 · vida 1
+Turno 9 · bandido → HEROE_GUERRERO · daño 3 · vida 110
+Turno 10 · HEROE_GUERRERO → bandido · daño 6 · vida 0
+
+  Correctas CombateTerminaAlCaerElUltimoRival [171 ms]
+  Correctas ConservaLaVidaInicialDeLosEquipos [< 1 ms]
+  Correctas DañoNuncaBajaDeUno [< 1 ms]
+  Correctas LimitaElCombateACienTurnos [< 1 ms]
+  Correctas MismaSemillaMismoRegistro [4 ms]
+  Correctas RespetaOrdenEstablePorVelocidad [1 ms]
+  Correctas AceptaNodoConNivelSaldoYPrerequisitos [2 ms]
+  Correctas AplicaExperienciaConTope(True,11,61) [< 1 ms]
+  Correctas AplicaExperienciaConTope(True,12,62) [< 1 ms]
+4000 semillas: sin botín 1604, poción 1600, oro 796
+
+  Correctas AplicaExperienciaConTope(False,10,25) [< 1 ms]
+  Correctas AplicaExperienciaConTope(False,100,35) [< 1 ms]
+  Correctas AplicaNivelesYSobrante(1,90,600,3,190,2) [< 1 ms]
+  Correctas AplicaNivelesYSobrante(1,33,66,1,99,0) [< 1 ms]
+  Correctas AplicaNivelesYSobrante(1,30,70,2,0,1) [< 1 ms]
+  Correctas AplicaNivelesYSobrante(10,20,100,10,0,0) [< 1 ms]
+  Correctas BotinEsDeterminista [3 ms]
+  Correctas DistribucionDeCuatroMilSemillas [11 ms]
+  Correctas RechazaNodoYaComprado [12 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Correctas RechazaPrerequisitoFaltante [< 1 ms]
+  Correctas CompraDebitaYEntregaElHeroe [3 ms]
+  Correctas ConservaLasUltimasVeinteOperaciones [1 ms]
+  Correctas FondosInsuficientesConservanElEstado [< 1 ms]
+  Correctas ReintentoDevuelveLaRespuestaOriginalYRechazaOtroProducto [2 ms]
+
+La serie de pruebas se ejecutó correctamente.
+Pruebas totales: 23
+     Correcto: 23
+ Tiempo total: 1.2689 Segundos

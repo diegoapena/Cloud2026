@@ -1,0 +1,13 @@
+Antes: cuenta nivel 1, 0 XP
+Antes: Guerrero nivel 1, 0 XP
+Primer combate: Victoria, 60 XP, saldo 150 ORO
+Botín del primer combate: POCION
+Reintento: repetida=True, XP=60, saldo=150 ORO
+Battle log idéntico: True. Valores y write locks idénticos: True.
+Segundo combate: Victoria, 60 XP
+Después: cuenta nivel 2, 20 XP
+Después: Guerrero nivel 2, 20 XP
+Claves protegidas: inventario, operaciones, perfil, progreso, saldos, ultimo_combate
+Ataque II sin Ataque I: Falta desbloquear antes: TALENTO_ATAQUE_1
+Ataque I: Nodo desbloqueado. Saldo 200 ORO.
+Ataque I repetido: El nodo ya está desbloqueado. Estado y locks iguales: True.

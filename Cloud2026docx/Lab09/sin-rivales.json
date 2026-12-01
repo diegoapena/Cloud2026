@@ -1,0 +1,10 @@
+{
+  "candidatos": [],
+  "consultas": 6,
+  "hubo": false,
+  "lecturasConsumidas": 5,
+  "maximo": 90,
+  "mensaje": "No hay rivales entre los niveles 70 y 90.",
+  "minimo": 70,
+  "nivel": 80
+}

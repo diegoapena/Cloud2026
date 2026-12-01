@@ -2,6 +2,7 @@
   "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
   "entries": {
     "rivales_npc": {
+      "pvp": { "oro": 200, "trofeos": 10 },
       "rivales": [
         { "id": "bandidos", "oro": 150, "trofeos": 5, "equipo": [
           { "id": "bandido", "vida": 80, "ataque": 12, "defensa": 4, "velocidad": 6 }

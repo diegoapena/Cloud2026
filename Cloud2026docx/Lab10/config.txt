@@ -1,0 +1,8 @@
+Deploying files...
+Deploying Remote Config Files...
+This is a Dry Run. The result below is the expected result for this operation.
+No content deployed
+
+Will fail to deploy:
+    'G:\ProyectosUnity\Cloud2026\Tienda\S10-progresion.rc'
+

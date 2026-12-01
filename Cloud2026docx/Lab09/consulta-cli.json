@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "id": "qMEeXiWPXtiW7uq0MamAS0L1nVre",
+      "data": [
+        {
+          "key": "defensa",
+          "value": {
+            "actualizadaUtc": "2026-11-30T16:31:27.8210313Z",
+            "equipo": [
+              "HEROE_GUERRERO"
+            ],
+            "formacion": "orden_de_equipo",
+            "nivelCuenta": 19,
+            "nombre": "Bruno-db86e",
+            "trofeos": 0
+          },
+          "writeLock": "50fb68472755591198a28277028b5bb3",
+          "modified": {
+            "date": "2026-11-30T16:31:28Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:28Z"
+          }
+        },
+        {
+          "key": "nivel",
+          "value": 19,
+          "writeLock": "62205586e0dcfa76825156b6de60f3d1",
+          "modified": {
+            "date": "2026-11-30T16:31:28Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:28Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jb1uIroBts6getblvUsrbFxjcSOD",
+      "data": [
+        {
+          "key": "defensa",
+          "value": {
+            "actualizadaUtc": "2026-11-30T16:31:32.7249313Z",
+            "equipo": [
+              "HEROE_GUERRERO"
+            ],
+            "formacion": "orden_de_equipo",
+            "nivelCuenta": 20,
+            "nombre": "Ana-db86e",
+            "trofeos": 0
+          },
+          "writeLock": "01799d6bd6d980cc5907bb4a90bec507",
+          "modified": {
+            "date": "2026-11-30T16:31:33Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:33Z"
+          }
+        },
+        {
+          "key": "nivel",
+          "value": 20,
+          "writeLock": "4a313c67e544f8b231279d224ef083f3",
+          "modified": {
+            "date": "2026-11-30T16:31:33Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:33Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6S2FuL9bNRck0nmZEpFmq0LdYAq",
+      "data": [
+        {
+          "key": "defensa",
+          "value": {
+            "actualizadaUtc": "2026-11-30T16:31:29.4565332Z",
+            "equipo": [],
+            "formacion": "orden_de_equipo",
+            "nivelCuenta": 22,
+            "nombre": "Carla-db86e",
+            "trofeos": 0
+          },
+          "writeLock": "5087b77e5422934b66e33a1365b74ba9",
+          "modified": {
+            "date": "2026-11-30T16:31:30Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:30Z"
+          }
+        },
+        {
+          "key": "nivel",
+          "value": 22,
+          "writeLock": "aea2fd41015955e51b1cb849a5ed8437",
+          "modified": {
+            "date": "2026-11-30T16:31:30Z"
+          },
+          "created": {
+            "date": "2026-11-30T16:31:30Z"
+          }
+        }
+      ]
+    }
+  ]
+}

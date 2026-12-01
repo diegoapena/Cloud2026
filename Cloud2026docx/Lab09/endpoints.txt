@@ -1,0 +1,36 @@
+Fetching module...
+name: Tienda
+language: CS
+dateModified: 2026-11-30T16:31:07
+dateCreated: 2026-11-30T05:59:19
+hasError: false
+endpoints:
+  BuscarRival:
+    parameters: {}
+    returnType: Tienda.BusquedaRival
+    scopeType: 
+  ComprarHeroe:
+    parameters:
+      idCompra: []
+      idOperacion: []
+    returnType: Tienda.ResultadoCompra
+    scopeType: 
+  HoraDelServidor:
+    parameters: {}
+    returnType: System.Object
+    scopeType: 
+  InicializarEconomia:
+    parameters: {}
+    returnType: System.Boolean
+    scopeType: 
+  RepetirCombate:
+    parameters: {}
+    returnType: Tienda.ResultadoCombate
+    scopeType: 
+  ResolverCombate:
+    parameters:
+      equipo: []
+      idRival: []
+    returnType: Tienda.ResultadoCombate
+    scopeType: 
+

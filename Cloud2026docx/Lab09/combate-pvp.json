@@ -1,0 +1,1001 @@
+{
+  "battleLog": [
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 1,
+      "vidaRestante": 136
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 1,
+      "vidaRestante": 136
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 2,
+      "vidaRestante": 132
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 2,
+      "vidaRestante": 135
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 3,
+      "vidaRestante": 128
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 3,
+      "vidaRestante": 131
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 4,
+      "vidaRestante": 125
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 4,
+      "vidaRestante": 129
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 5,
+      "vidaRestante": 124
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 5,
+      "vidaRestante": 126
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 6,
+      "vidaRestante": 123
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 6,
+      "vidaRestante": 125
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 7,
+      "vidaRestante": 120
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 7,
+      "vidaRestante": 121
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 8,
+      "vidaRestante": 119
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 8,
+      "vidaRestante": 116
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 9,
+      "vidaRestante": 118
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 9,
+      "vidaRestante": 111
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 10,
+      "vidaRestante": 116
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 10,
+      "vidaRestante": 109
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 11,
+      "vidaRestante": 111
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 11,
+      "vidaRestante": 105
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 12,
+      "vidaRestante": 110
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 12,
+      "vidaRestante": 103
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 13,
+      "vidaRestante": 106
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 13,
+      "vidaRestante": 100
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 14,
+      "vidaRestante": 102
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 14,
+      "vidaRestante": 97
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 15,
+      "vidaRestante": 98
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 15,
+      "vidaRestante": 92
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 16,
+      "vidaRestante": 93
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 16,
+      "vidaRestante": 87
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 17,
+      "vidaRestante": 90
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 17,
+      "vidaRestante": 82
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 18,
+      "vidaRestante": 88
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 18,
+      "vidaRestante": 79
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 19,
+      "vidaRestante": 84
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 19,
+      "vidaRestante": 74
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 20,
+      "vidaRestante": 82
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 20,
+      "vidaRestante": 73
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 21,
+      "vidaRestante": 80
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 21,
+      "vidaRestante": 70
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 22,
+      "vidaRestante": 79
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 22,
+      "vidaRestante": 69
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 23,
+      "vidaRestante": 78
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 23,
+      "vidaRestante": 68
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 24,
+      "vidaRestante": 76
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 24,
+      "vidaRestante": 65
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 25,
+      "vidaRestante": 74
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 25,
+      "vidaRestante": 64
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 26,
+      "vidaRestante": 69
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 26,
+      "vidaRestante": 59
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 27,
+      "vidaRestante": 66
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 27,
+      "vidaRestante": 57
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 28,
+      "vidaRestante": 61
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 28,
+      "vidaRestante": 52
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 29,
+      "vidaRestante": 58
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 29,
+      "vidaRestante": 50
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 30,
+      "vidaRestante": 55
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 30,
+      "vidaRestante": 49
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 31,
+      "vidaRestante": 50
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 31,
+      "vidaRestante": 48
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 32,
+      "vidaRestante": 46
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 32,
+      "vidaRestante": 46
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 33,
+      "vidaRestante": 42
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 33,
+      "vidaRestante": 44
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 34,
+      "vidaRestante": 39
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 34,
+      "vidaRestante": 40
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 35,
+      "vidaRestante": 37
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 4,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 35,
+      "vidaRestante": 36
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 36,
+      "vidaRestante": 36
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 36,
+      "vidaRestante": 34
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 37,
+      "vidaRestante": 33
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 37,
+      "vidaRestante": 32
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 38,
+      "vidaRestante": 32
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 38,
+      "vidaRestante": 30
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 39,
+      "vidaRestante": 29
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 39,
+      "vidaRestante": 29
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 40,
+      "vidaRestante": 27
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 40,
+      "vidaRestante": 26
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 41,
+      "vidaRestante": 26
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 41,
+      "vidaRestante": 24
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 42,
+      "vidaRestante": 25
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 42,
+      "vidaRestante": 21
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 43,
+      "vidaRestante": 20
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 43,
+      "vidaRestante": 16
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 44,
+      "vidaRestante": 17
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 44,
+      "vidaRestante": 14
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 45,
+      "vidaRestante": 12
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 45,
+      "vidaRestante": 11
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 46,
+      "vidaRestante": 7
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 3,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 46,
+      "vidaRestante": 8
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 2,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 47,
+      "vidaRestante": 5
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 47,
+      "vidaRestante": 7
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 48,
+      "vidaRestante": 4
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": false,
+      "dano": 1,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 48,
+      "vidaRestante": 6
+    },
+    {
+      "atacante": "HEROE_GUERRERO",
+      "atacantePropio": true,
+      "dano": 5,
+      "indiceAtacante": 0,
+      "indiceObjetivo": 0,
+      "objetivo": "HEROE_GUERRERO",
+      "turno": 49,
+      "vidaRestante": 0
+    }
+  ],
+  "equipoPropio": [
+    {
+      "ataque": 12,
+      "defensa": 9,
+      "id": "HEROE_GUERRERO",
+      "velocidad": 8,
+      "vida": 140
+    }
+  ],
+  "equipoRival": [
+    {
+      "ataque": 12,
+      "defensa": 9,
+      "id": "HEROE_GUERRERO",
+      "velocidad": 8,
+      "vida": 140
+    }
+  ],
+  "exito": true,
+  "fechaUtc": "2026-11-30T16:34:27.2492265Z",
+  "idRival": "qMEeXiWPXtiW7uq0MamAS0L1nVre",
+  "mensaje": "Victoria",
+  "premio": 200,
+  "repeticion": false,
+  "saldo": 200,
+  "semilla": 965578930,
+  "victoria": true
+}

@@ -1,0 +1,9 @@
+Deploying files...
+Loading cloud-code-modules modules...
+Deploying Cloud Code Modules...
+Successfully deployed the following files:
+    'G:\ProyectosUnity\Cloud2026\Tienda\Tienda.sln'
+
+Updated:
+    'G:\ProyectosUnity\Cloud2026\Tienda\Tienda.sln'
+

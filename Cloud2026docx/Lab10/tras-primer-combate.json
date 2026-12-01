@@ -1,0 +1,357 @@
+{
+  "Items": [
+    {
+      "key": "inventario",
+      "value": {
+        "heroes": [
+          "HEROE_GUERRERO"
+        ],
+        "nivelesHeroes": [
+          {
+            "experiencia": 60,
+            "id": "HEROE_GUERRERO",
+            "nivel": 1
+          }
+        ],
+        "objetos": [
+          "POCION"
+        ],
+        "version": 1
+      },
+      "writeLock": "5414a92203260431350908fd3e5cbaf6",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "operaciones",
+      "value": [
+        {
+          "Id": "0a743156-306b-4fea-88d1-0e0be63faad7",
+          "IdCompra": "COMPRA_GUERRERO",
+          "Resultado": {
+            "Exito": true,
+            "Item": "HEROE_GUERRERO",
+            "Mensaje": "Compra confirmada.",
+            "Moneda": "ORO",
+            "Reintentar": false,
+            "Repetida": false,
+            "Saldo": 0
+          }
+        },
+        {
+          "Id": "406c766b-46c0-4800-8cb0-daee04dbe7af",
+          "IdCompra": "combate",
+          "Resultado": null
+        }
+      ],
+      "writeLock": "43cb598e49a440a9d012760322472308",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "perfil",
+      "value": {
+        "experiencia": 60,
+        "nivel": 1,
+        "nodos": []
+      },
+      "writeLock": "ae32d16bb0e799ee9b93d46e5f0abc94",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "progreso",
+      "value": {
+        "ganados": 1,
+        "perdidos": 0,
+        "trofeos": 5
+      },
+      "writeLock": "c430b05ed4a3ecb42bc36c48e82ef225",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:47:27Z"
+      }
+    },
+    {
+      "key": "saldos",
+      "value": {
+        "monedas": [
+          {
+            "cantidad": 150,
+            "id": "ORO"
+          },
+          {
+            "cantidad": 10,
+            "id": "GEMAS"
+          }
+        ],
+        "version": 1
+      },
+      "writeLock": "3c44062bf80fc592e5c37df335088b45",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "ultimo_combate",
+      "value": {
+        "battleLog": [
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 8,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 1,
+            "vidaRestante": 72
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 3,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 1,
+            "vidaRestante": 137
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 9,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 2,
+            "vidaRestante": 63
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 5,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 2,
+            "vidaRestante": 132
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 7,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 3,
+            "vidaRestante": 56
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 2,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 3,
+            "vidaRestante": 130
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 8,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 4,
+            "vidaRestante": 48
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 3,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 4,
+            "vidaRestante": 127
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 10,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 5,
+            "vidaRestante": 38
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 1,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 5,
+            "vidaRestante": 126
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 10,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 6,
+            "vidaRestante": 28
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 1,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 6,
+            "vidaRestante": 125
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 9,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 7,
+            "vidaRestante": 19
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 3,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 7,
+            "vidaRestante": 122
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 10,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 8,
+            "vidaRestante": 9
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 4,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 8,
+            "vidaRestante": 118
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 6,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 9,
+            "vidaRestante": 3
+          },
+          {
+            "atacante": "bandido",
+            "atacantePropio": false,
+            "dano": 3,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "HEROE_GUERRERO",
+            "turno": 9,
+            "vidaRestante": 115
+          },
+          {
+            "atacante": "HEROE_GUERRERO",
+            "atacantePropio": true,
+            "dano": 6,
+            "indiceAtacante": 0,
+            "indiceObjetivo": 0,
+            "objetivo": "bandido",
+            "turno": 10,
+            "vidaRestante": 0
+          }
+        ],
+        "botin": {
+          "cantidad": 1,
+          "id": "POCION",
+          "peso": 40,
+          "tipo": "objeto"
+        },
+        "equipoPropio": [
+          {
+            "ataque": 12,
+            "defensa": 9,
+            "id": "HEROE_GUERRERO",
+            "velocidad": 8,
+            "vida": 140
+          }
+        ],
+        "equipoRival": [
+          {
+            "ataque": 12,
+            "defensa": 4,
+            "id": "bandido",
+            "velocidad": 6,
+            "vida": 80
+          }
+        ],
+        "exito": true,
+        "experiencia": 60,
+        "fechaUtc": "2026-11-30T16:47:27.4759848Z",
+        "heroesQueSubieron": [],
+        "idOperacion": "406c766b-46c0-4800-8cb0-daee04dbe7af",
+        "idRival": "bandidos",
+        "mensaje": "Victoria",
+        "nivelCuenta": 1,
+        "premio": 150,
+        "reintentar": false,
+        "repeticion": false,
+        "repetida": false,
+        "saldo": 150,
+        "semilla": 841004970,
+        "victoria": true
+      },
+      "writeLock": "9185d7b691029bd35aad9ae0a681b422",
+      "modified": {
+        "date": "2026-11-30T16:47:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:47:27Z"
+      }
+    }
+  ],
+  "Next": null
+}

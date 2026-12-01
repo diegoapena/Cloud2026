@@ -13,7 +13,7 @@ namespace Cloud2026.Services
 {
     [Serializable] public class MonedaSaldo { public string id; public int cantidad; }
     [Serializable] public class SaldosJugador { public int version = 1; public List<MonedaSaldo> monedas = new(); }
-    [Serializable] public class InventarioJugador { public int version = 1; public List<string> objetos = new(); public List<string> heroes = new(); }
+    [Serializable] public class InventarioJugador { public int version = 1; public List<string> objetos = new(); public List<string> heroes = new(); public List<ProgresionCliente.NivelHeroe> nivelesHeroes; }
 
     public sealed class UGSEconomiaService : MonoBehaviour
     {

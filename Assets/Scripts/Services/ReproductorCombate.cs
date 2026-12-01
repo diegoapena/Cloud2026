@@ -18,12 +18,14 @@ namespace Cloud2026.Services
         private GameObject ventana;
         private TMP_FontAsset fuente;
         private TMP_Text salida;
-        private TMP_Text estadoEquipo;
+        private TMP_Text estadoEquipo, estadoProgresion;
+        private (string Jugador, string Rival, string[] Equipo, string Id)? operacionPendiente;
         private UGSEconomiaService economia;
         private Resultado previo;
         private string jugadorPrevio;
         private readonly List<string> equipo = new();
-        private Transform opciones;
+        private Transform opciones, candidatos;
+        private TMP_InputField nombreDefensa, nivelDefensa;
         private bool ocupado;
 
         public event Action<Accion> AccionReproducida;
@@ -63,7 +65,19 @@ namespace Cloud2026.Services
             Boton(rivales, "Bandidos", () => _ = PelearAsync("bandidos"));
             Boton(rivales, "Cazadores", () => _ = PelearAsync("cazadores"));
             Boton(rivales, "Guardia real", () => _ = PelearAsync("guardia_real"));
+            var defensa = Fila(panel);
+            nombreDefensa = Campo(defensa, "Nombre público", "Mi defensa");
+            nivelDefensa = Campo(defensa, "Nivel", "20");
+            Boton(defensa, "Publicar defensa", () => _ = PublicarAsync());
+            Boton(defensa, "Buscar rival", () => _ = BuscarAsync());
+            candidatos = Fila(panel);
             salida = Texto(panel, "Elige hasta tres héroes y un rival.", 23);
+            estadoProgresion = Texto(panel, "", 18);
+            var talentos = Fila(panel);
+            Boton(talentos, "Ataque I", () => _ = DesbloquearAsync("TALENTO_ATAQUE_1"));
+            Boton(talentos, "Ataque II", () => _ = DesbloquearAsync("TALENTO_ATAQUE_2"));
+            Boton(talentos, "Defensa I", () => _ = DesbloquearAsync("TALENTO_DEFENSA_1"));
+            Boton(talentos, "Maestría", () => _ = DesbloquearAsync("MAESTRIA"));
             var controles = Fila(panel);
             Boton(controles, "Repetir último", () => _ = EjecutarAsync(null));
             Boton(controles, "Volver", () => { if (!ocupado) ventana.SetActive(false); });
@@ -84,6 +98,7 @@ namespace Cloud2026.Services
                 Destroy(opcion.gameObject);
             }
             ocupado = true;
+            estadoProgresion.text = "";
             salida.text = "Cargando inventario…";
             try
             {
@@ -100,12 +115,98 @@ namespace Cloud2026.Services
                         estadoEquipo.text = equipo.Count == 0 ? "Equipo vacío" : string.Join(" · ", equipo.Select(Nombre));
                     });
                 }
+                estadoProgresion.text = await ProgresionCliente.RefrescarAsync();
                 salida.text = heroes.Count > 0 ? "Elige hasta tres héroes y un rival." : "Compra un héroe antes de combatir.";
             }
             catch (Exception ex)
             {
                 salida.text = $"No se pudo leer el inventario protegido. {ex.Message}";
             }
+            finally { ocupado = false; }
+        }
+
+        private async Task PublicarAsync()
+        {
+            if (ocupado) return;
+            if (string.IsNullOrWhiteSpace(nombreDefensa.text) || !int.TryParse(nivelDefensa.text, out int nivel)
+                || nivel < 1 || nivel > 100)
+            {
+                salida.text = "Escribe un nombre público y un nivel entre 1 y 100.";
+                return;
+            }
+            ocupado = true;
+            try
+            {
+                await RivalesCliente.PublicarDefensaAsync(nombreDefensa.text.Trim(), equipo, nivel);
+                salida.text = "Defensa pública guardada.";
+            }
+            catch (Exception ex) { salida.text = $"No se pudo publicar. {ex.Message}"; }
+            finally { ocupado = false; }
+        }
+
+        private async Task BuscarAsync()
+        {
+            if (ocupado) return;
+            ocupado = true;
+            foreach (Transform hijo in candidatos)
+            {
+                hijo.gameObject.SetActive(false);
+                Destroy(hijo.gameObject);
+            }
+            try
+            {
+                var r = await RivalesCliente.BuscarAsync();
+                salida.text = $"{r.mensaje} Consultas: {r.consultas} · Lecturas: {r.lecturasConsumidas}";
+                if (!r.hubo)
+                {
+                    salida.text += "\nPuedes elegir un rival de práctica.";
+                    return;
+                }
+                foreach (var rival in r.candidatos.Take(3))
+                    Boton(candidatos, $"{rival.nombre} · Nv {rival.nivel}", () => _ = PelearAsync(rival.playerId));
+                Debug.Log($"[Lab 9] Nv {r.nivel} | {r.minimo}–{r.maximo} | {r.candidatos.Count} rivales | {r.consultas} consultas | {r.lecturasConsumidas} lecturas");
+            }
+            catch (Exception ex) { salida.text = $"No se pudo buscar. {ex.Message}"; }
+            finally { ocupado = false; }
+        }
+
+        private TMP_InputField Campo(Transform parent, string titulo, string valor)
+        {
+            var nodo = new GameObject(titulo, typeof(RectTransform), typeof(Image), typeof(TMP_InputField), typeof(LayoutElement));
+            nodo.transform.SetParent(parent, false);
+            nodo.GetComponent<Image>().color = new Color32(33, 48, 66, 255);
+            var layout = nodo.GetComponent<LayoutElement>();
+            layout.minHeight = layout.preferredHeight = 39;
+            var input = nodo.GetComponent<TMP_InputField>();
+            var texto = Texto(nodo.transform, "", 18);
+            texto.rectTransform.anchorMin = Vector2.zero;
+            texto.rectTransform.anchorMax = Vector2.one;
+            texto.rectTransform.offsetMin = new Vector2(5, 2);
+            texto.rectTransform.offsetMax = new Vector2(-5, -2);
+            input.textViewport = texto.rectTransform;
+            input.textComponent = texto;
+            input.characterLimit = titulo == "Nivel" ? 3 : 36;
+            input.text = valor;
+            return input;
+        }
+
+        public static string NuevaOperacion() => Guid.NewGuid().ToString("D");
+
+        private async Task DesbloquearAsync(string idNodo)
+        {
+            if (ocupado) return;
+            ocupado = true;
+            try
+            {
+                var respuesta = await ProgresionCliente.DesbloquearAsync(idNodo);
+                salida.text = respuesta.mensaje;
+                if (respuesta.exito)
+                {
+                    estadoProgresion.text = await ProgresionCliente.RefrescarAsync();
+                    await economia.CargarEconomia();
+                }
+            }
+            catch (Exception ex) { salida.text = $"No se pudo consultar el nodo. {ex.Message}"; }
             finally { ocupado = false; }
         }
 
@@ -126,15 +227,28 @@ namespace Cloud2026.Services
             salida.text = "Consultando Cloud Code…";
             try
             {
-                var argumentos = idRival == null ? null : new Dictionary<string, object>
+                Dictionary<string, object> argumentos = null;
+                if (idRival != null)
                 {
-                    ["equipo"] = equipo.ToArray(),
-                    ["idRival"] = idRival
-                };
+                    if (!operacionPendiente.HasValue || operacionPendiente.Value.Jugador != jugador)
+                        operacionPendiente = (jugador, idRival, equipo.ToArray(), NuevaOperacion());
+                    var operacion = operacionPendiente.Value;
+                    if (operacion.Rival != idRival)
+                    {
+                        salida.text = "Primero vuelve a elegir el rival del combate pendiente.";
+                        return;
+                    }
+                    argumentos = new Dictionary<string, object>
+                    {
+                        ["equipo"] = operacion.Equipo, ["idRival"] = operacion.Rival, ["idOperacion"] = operacion.Id
+                    };
+                }
                 var resultado = await CloudCodeService.Instance.CallModuleEndpointAsync<Resultado>(
                     "Tienda", idRival == null ? "RepetirCombate" : "ResolverCombate", argumentos);
                 if (AuthenticationService.Instance.PlayerId != jugador)
                     return;
+                if (idRival != null && !resultado.reintentar)
+                    operacionPendiente = null;
                 if (!resultado.exito)
                 {
                     salida.text = resultado.mensaje;
@@ -148,7 +262,16 @@ namespace Cloud2026.Services
                 {
                     previo = resultado;
                     jugadorPrevio = jugador;
-                    await economia.CargarEconomia();
+                    try
+                    {
+                        await economia.CargarEconomia();
+                        estadoProgresion.text = await ProgresionCliente.RefrescarAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        estadoProgresion.text = "La progresión se guardó. Vuelve a abrir el panel para refrescarla.";
+                        Debug.LogWarning(ex.Message);
+                    }
                 }
                 Debug.Log($"[Lab 8] {resultado.mensaje} | {resultado.idRival} | semilla {resultado.semilla} | {resultado.battleLog.Count} acciones{determinismo}");
                 StartCoroutine(Reproducir(resultado, determinismo));
@@ -157,7 +280,8 @@ namespace Cloud2026.Services
             }
             catch (Exception ex)
             {
-                salida.text = $"No se pudo obtener el combate. {ex.Message}";
+                salida.text = idRival == null ? $"No se pudo obtener la repetición. {ex.Message}" :
+                    "Sin confirmación. Elige el mismo rival para reintentar con la operación guardada.";
             }
             finally
             {
@@ -180,7 +304,8 @@ namespace Cloud2026.Services
                 yield return new WaitForSecondsRealtime(.6f);
             }
             salida.text = Barras(r, propio, rival) + $"\n{r.mensaje} · Semilla {r.semilla}" +
-                (r.repeticion ? $"\nRepetición{determinismo}" : $"\nPremio: {r.premio} ORO · Saldo: {r.saldo} ORO");
+                (r.repeticion ? $"\nRepetición{determinismo}" : $"\nPremio: {r.premio} ORO · {r.experiencia} XP · Saldo: {r.saldo} ORO" +
+                    (r.botin == null ? "" : $" · Botín: {r.botin.id} ×{r.botin.cantidad}"));
             ocupado = false;
             CombateTerminado?.Invoke(r.victoria);
         }
@@ -239,6 +364,7 @@ namespace Cloud2026.Services
             nodo.GetComponent<Image>().color = new Color32(43, 75, 112, 255);
             nodo.GetComponent<Button>().onClick.AddListener(() => pulsar());
             var texto = Texto(nodo.transform, titulo, 19);
+            texto.richText = false;
             texto.alignment = TextAlignmentOptions.Center;
             texto.rectTransform.anchorMin = Vector2.zero;
             texto.rectTransform.anchorMax = Vector2.one;
@@ -261,9 +387,11 @@ namespace Cloud2026.Services
 
         [Serializable] public sealed class Resultado
         {
-            public bool exito, victoria, repeticion;
-            public string mensaje, idRival, fechaUtc;
-            public int semilla, premio, saldo;
+            public bool exito, victoria, repeticion, repetida, reintentar;
+            public string mensaje, idRival, fechaUtc, idOperacion;
+            public int semilla, premio, saldo, experiencia, nivelCuenta;
+            public List<ProgresionCliente.NivelHeroe> heroesQueSubieron;
+            public ProgresionCliente.Botin botin;
             public List<Unidad> equipoPropio, equipoRival;
             public List<Accion> battleLog;
         }

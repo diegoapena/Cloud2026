@@ -1,0 +1,92 @@
+{
+  "Items": [
+    {
+      "key": "inventario",
+      "value": {
+        "heroes": [
+          "HEROE_GUERRERO"
+        ],
+        "nivelesHeroes": [
+          {
+            "experiencia": 0,
+            "id": "HEROE_GUERRERO",
+            "nivel": 1
+          }
+        ],
+        "objetos": [],
+        "version": 1
+      },
+      "writeLock": "4a8fcb0238c403c6b07e9c14d2bac7f8",
+      "modified": {
+        "date": "2026-11-30T16:46:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "operaciones",
+      "value": [
+        {
+          "Id": "0a743156-306b-4fea-88d1-0e0be63faad7",
+          "IdCompra": "COMPRA_GUERRERO",
+          "Resultado": {
+            "Exito": true,
+            "Item": "HEROE_GUERRERO",
+            "Mensaje": "Compra confirmada.",
+            "Moneda": "ORO",
+            "Reintentar": false,
+            "Repetida": false,
+            "Saldo": 0
+          }
+        }
+      ],
+      "writeLock": "01dfdb30bcc95c6b76a8f8f460d45b75",
+      "modified": {
+        "date": "2026-11-30T16:46:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "perfil",
+      "value": {
+        "experiencia": 0,
+        "nivel": 1,
+        "nodos": []
+      },
+      "writeLock": "5af1072093466ab530de9e230d8889ba",
+      "modified": {
+        "date": "2026-11-30T16:46:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    },
+    {
+      "key": "saldos",
+      "value": {
+        "monedas": [
+          {
+            "cantidad": 0,
+            "id": "ORO"
+          },
+          {
+            "cantidad": 10,
+            "id": "GEMAS"
+          }
+        ],
+        "version": 1
+      },
+      "writeLock": "0d7e81645e3c7c0e0cc40db0585b4ea9",
+      "modified": {
+        "date": "2026-11-30T16:46:27Z"
+      },
+      "created": {
+        "date": "2026-11-30T16:46:27Z"
+      }
+    }
+  ],
+  "Next": null
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "candidatos": [
+      {
+        "nivel": 20,
+        "nombre": "Solicitante-d4efa",
+        "playerId": "V6gVqqlI5hKntsKbCfM1CHarhlJT"
+      },
+      {
+        "nivel": 20,
+        "nombre": "Solicitante-3de55",
+        "playerId": "dWtUKDte2Pg2XfERP37ZiAsB84Nb"
+      },
+      {
+        "nivel": 20,
+        "nombre": "Ana-db86e",
+        "playerId": "jb1uIroBts6getblvUsrbFxjcSOD"
+      },
+      {
+        "nivel": 19,
+        "nombre": "Bruno-db86e",
+        "playerId": "qMEeXiWPXtiW7uq0MamAS0L1nVre"
+      },
+      {
+        "nivel": 22,
+        "nombre": "Carla-db86e",
+        "playerId": "R6S2FuL9bNRck0nmZEpFmq0LdYAq"
+      }
+    ],
+    "consultas": 2,
+    "hubo": true,
+    "lecturasConsumidas": 6,
+    "maximo": 22,
+    "mensaje": "Rivales encontrados.",
+    "minimo": 18,
+    "nivel": 20
+  },
+  {
+    "candidatos": [
+      {
+        "nivel": 50,
+        "nombre": "SinVecinos-d4efa",
+        "playerId": "4Qcf3U2L1MZR6TcIbj9KRbPtP0XO"
+      },
+      {
+        "nivel": 50,
+        "nombre": "SinVecinos-3de55",
+        "playerId": "rwHARDMWDV3NwfqRHXuPgznJbokM"
+      }
+    ],
+    "consultas": 2,
+    "hubo": true,
+    "lecturasConsumidas": 3,
+    "maximo": 52,
+    "mensaje": "Rivales encontrados.",
+    "minimo": 48,
+    "nivel": 50
+  }
+]

@@ -1,0 +1,1 @@
+{"fields":[{"key":"nivel","op":"GE","value":18,"asc":true},{"key":"nivel","op":"LE","value":22,"asc":true}],"returnKeys":["nivel","defensa"],"limit":25}
