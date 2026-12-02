@@ -16,7 +16,10 @@ public sealed partial class TiendaModule
     private const string UltimoCombate = "ultimo_combate";
 
     [CloudCodeFunction("ResolverCombate")]
-    public async Task<ResultadoCombate> ResolverCombate(IExecutionContext context, List<string> equipo, string idRival, string? idOperacion = null)
+    public Task<ResultadoCombate> ResolverCombate(IExecutionContext context, List<string> equipo, string idRival, string? idOperacion = null) =>
+        MedirAsync("ResolverCombate", idOperacion, () => ProcesarCombate(context, equipo, idRival, idOperacion), x => x.exito);
+
+    private async Task<ResultadoCombate> ProcesarCombate(IExecutionContext context, List<string> equipo, string idRival, string? idOperacion)
     {
         Guid operacion = Guid.NewGuid();
         if (idOperacion != null && !Guid.TryParseExact(idOperacion, "D", out operacion))
@@ -30,7 +33,7 @@ public sealed partial class TiendaModule
         var operaciones = Convertir<List<Operacion>>(operacionesItem.Value);
         var anterior = ResultadoAnterior(estado, operacion, operaciones);
         if (anterior != null) return anterior;
-        if (equipo == null || equipo.Count is < 1 or > 3 || equipo.Any(string.IsNullOrWhiteSpace))
+        if (!ValidarEquipo(equipo) || !IdValido(idRival))
             return ResultadoCombate.Rechazo("Selecciona entre uno y tres héroes.");
 
         var inventarioJugador = Convertir<InventarioJugador>(inventario.Value);
@@ -39,7 +42,7 @@ public sealed partial class TiendaModule
             return ResultadoCombate.Rechazo("El equipo contiene héroes que no posees en esas cantidades.");
 
         var config = await api.RemoteConfigSettings.AssignSettingsGetAsync(context, context.AccessToken,
-            context.ProjectId, context.EnvironmentId, null!, new List<string> { "tabla_heroes", "rivales_npc", ProgresionConfig });
+            context.ProjectId, context.EnvironmentId, null!, new List<string> { "tabla_heroes", "rivales_npc", ProgresionConfig, Campana });
         var settings = Convertir<JObject>(config.Data.Configs.Settings);
         if (settings["tabla_heroes"] is not JToken tabla || settings["rivales_npc"] is not JToken npc)
             return ResultadoCombate.Rechazo("Falta publicar la configuración de combate.");
@@ -58,13 +61,16 @@ public sealed partial class TiendaModule
             rival = defensaRival.Rival;
         }
 
+        var ahora = DateTimeOffset.UtcNow;
+        var evento = LeerCampana(settings[Campana]);
+        decimal multiplicador = EstaActivo(evento, ahora) ? Math.Clamp(evento.multiplicadorDano, 0.1m, 5m) : 1m;
         var propios = new List<Combatiente>();
         foreach (var id in equipo)
         {
             var stats = BuscarEstadisticas(estadisticas, id);
             if (stats == null || !Valido(stats))
                 return ResultadoCombate.Rechazo("Faltan estadísticas válidas para uno de los héroes.");
-            propios.Add(stats with { id = id });
+            propios.Add(stats with { id = id, ataque = (int)Math.Min(10000m, Math.Round(stats.ataque * multiplicador, MidpointRounding.AwayFromZero)) });
         }
 
         if (rival.equipo == null || rival.equipo.Count is < 1 or > 3 || !rival.equipo.All(Valido) ||
@@ -83,8 +89,8 @@ public sealed partial class TiendaModule
         int premio = simulacion.victoria ? (int)Math.Min(rival.oro, int.MaxValue - (long)oro.cantidad) : 0;
         oro.cantidad += premio;
         progreso = simulacion.victoria
-            ? progreso with { ganados = progreso.ganados + 1, trofeos = progreso.trofeos + rival.trofeos }
-            : progreso with { perdidos = progreso.perdidos + 1, trofeos = Math.Max(0, progreso.trofeos - rival.trofeos / 2) };
+            ? progreso with { ganados = progreso.ganados + 1, trofeos = CambioDeTrofeos(progreso.trofeos, true, rival.trofeos) }
+            : progreso with { perdidos = progreso.perdidos + 1, trofeos = CambioDeTrofeos(progreso.trofeos, false, rival.trofeos) };
 
         var reglas = ConfigurarProgresion(settings[ProgresionConfig]);
         int turnos = simulacion.battleLog.LastOrDefault()?.turno ?? 0;
@@ -108,7 +114,7 @@ public sealed partial class TiendaModule
             else nivelesHeroes[indice] = nuevo;
             if (nivel.subidas > 0) nivelesGanados.Add(nuevo);
         }
-        var botin = simulacion.victoria ? ReglasProgresion.TirarBotin(reglas.botin, semilla) : null;
+        var botin = simulacion.victoria ? ReglasProgresion.TirarBotin(BotinConEvento(reglas.botin, evento, ahora), semilla) : null;
         AplicarBotin(botin, saldos, inventarioJugador);
         RegistrarOperacion(operaciones, new Operacion(operacion, RegistroCombate, null));
 
@@ -137,7 +143,7 @@ public sealed partial class TiendaModule
             return ResultadoAnterior(actual, operacion, registro) ??
                 ResultadoCombate.Rechazo("El estado cambió. Reintenta con la misma operación.") with { reintentar = true };
         }
-        return resultado;
+        return resultado with { puestoEnRanking = await PublicarTrofeosAsync(context, progreso.trofeos) };
     }
 
     [CloudCodeFunction("RepetirCombate")]
@@ -211,7 +217,7 @@ public sealed record ResultadoCombate(bool exito, bool victoria, bool repeticion
     List<Combatiente>? equipoRival = null, List<AccionCombate>? battleLog = null,
     int premio = 0, int saldo = 0, string? fechaUtc = null, string? idOperacion = null,
     bool repetida = false, bool reintentar = false, int experiencia = 0, int nivelCuenta = 1,
-    List<NivelHeroe>? heroesQueSubieron = null, PremioBotin? botin = null)
+    List<NivelHeroe>? heroesQueSubieron = null, PremioBotin? botin = null, int puestoEnRanking = 0)
 {
     public static ResultadoCombate Rechazo(string mensaje) => new(false, false, false, mensaje);
 }

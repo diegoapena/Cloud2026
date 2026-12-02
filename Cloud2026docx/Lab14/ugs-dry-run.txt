@@ -1,0 +1,17 @@
+Deploying files...
+Deploying Access Files...
+This is a Dry Run. The result below is the expected result for this operation.
+
+Will deploy following files:
+    'G:\ProyectosUnity\Cloud2026\Tienda\S11-politica-ranking.ac'
+
+Will fail to deploy:
+    'G:\ProyectosUnity\Cloud2026\Tienda\S11-temporada.rc'
+    'G:\ProyectosUnity\Cloud2026\Tienda\S12-campana-evento.rc'
+
+Will update:
+    'Cloud2026RankingSoloServidor' in 'G:\ProyectosUnity\Cloud2026\Tienda\S11-politica-ranking.ac'
+
+Will create:
+    'G:\ProyectosUnity\Cloud2026\Tienda\trofeos_dvsc.lb'
+

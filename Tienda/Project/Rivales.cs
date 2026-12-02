@@ -14,7 +14,10 @@ public sealed partial class TiendaModule
     private const string Nivel = "nivel";
 
     [CloudCodeFunction("BuscarRival")]
-    public async Task<BusquedaRival> BuscarRival(IExecutionContext context)
+    public Task<BusquedaRival> BuscarRival(IExecutionContext context) =>
+        MedirAsync("BuscarRival", null, () => ConsultarRivales(context), x => x.hubo);
+
+    private async Task<BusquedaRival> ConsultarRivales(IExecutionContext context)
     {
         string jugador = context.PlayerId ?? throw new InvalidOperationException("Falta el jugador.");
         var propias = await LeerPublico(context, jugador, Defensa, Nivel);

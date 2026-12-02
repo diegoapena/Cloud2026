@@ -1,0 +1,10 @@
+{
+  "campana_evento": {
+    "activo": true, "id": "festival", "nombre": "Festival",
+    "inicioUtc": "2026-12-02T17:05:00Z", "finUtc": "2026-12-02T17:12:00Z",
+    "multiplicadorDano": 1.25, "descuentoTienda": 0.30,
+    "heroesEspeciales": ["HEROE_MAGO"],
+    "botinExclusivo": [{"id":"EMBLEMA_FESTIVAL","tipo":"objeto","cantidad":1,"peso":100}]
+  },
+  "segmentoBienvenida": {"expresion": "user.nuevo == \"true\"", "bonus_bienvenida":{"moneda":"ORO","cantidad":150}}
+}

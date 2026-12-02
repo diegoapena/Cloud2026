@@ -27,6 +27,12 @@ namespace Cloud2026.Services
         private Transform opciones, candidatos;
         private TMP_InputField nombreDefensa, nivelDefensa;
         private bool ocupado;
+        private GameObject ventanaLiveOps;
+        private TMP_Text textoEvento, textoRanking, textoBonus;
+        private string nombreEvento;
+        private double finEventoLocal;
+        private Coroutine actualizarEvento;
+        private string primerCombateJugador;
 
         public event Action<Accion> AccionReproducida;
         public event Action<bool> CombateTerminado;
@@ -81,7 +87,125 @@ namespace Cloud2026.Services
             var controles = Fila(panel);
             Boton(controles, "Repetir último", () => _ = EjecutarAsync(null));
             Boton(controles, "Volver", () => { if (!ocupado) ventana.SetActive(false); });
+            ventanaLiveOps = Instantiate(ventana, canvas.transform);
+            ventanaLiveOps.name = "Temporada y evento";
+            var panelLiveOps = ventanaLiveOps.transform.GetChild(0);
+            foreach (Transform hijo in panelLiveOps)
+            {
+                hijo.gameObject.SetActive(false);
+                Destroy(hijo.gameObject);
+            }
+            Texto(panelLiveOps, "Temporada y evento", 28);
+            textoEvento = Texto(panelLiveOps, "", 18);
+            var accionesLiveOps = Fila(panelLiveOps);
+            Boton(accionesLiveOps, "Actualizar ranking", () => _ = ConsultarRankingAsync());
+            Boton(accionesLiveOps, "Bonus de bienvenida", () => _ = ReclamarBienvenidaAsync());
+            Boton(accionesLiveOps, "Volver", () =>
+            {
+                if (actualizarEvento != null) StopCoroutine(actualizarEvento);
+                actualizarEvento = null;
+                ventanaLiveOps.SetActive(false);
+            });
+            textoBonus = Texto(panelLiveOps, "", 18);
+            textoRanking = Texto(panelLiveOps, "", 16);
+            var guia = Texto(panelLiveOps, "Para practicar, elige hasta tres héroes, selecciona un rival y observa el registro de turnos.", 17);
+            var estadoConsentimiento = Texto(panelLiveOps, "Analítica opcional de uso de juego.", 17);
+            var consentimiento = Fila(panelLiveOps);
+            Boton(consentimiento, "Aceptar analítica", () =>
+            {
+                Telemetria.CambiarConsentimiento(true);
+                estadoConsentimiento.text = "Analítica habilitada.";
+            });
+            Boton(consentimiento, "Desactivar analítica", () =>
+            {
+                Telemetria.CambiarConsentimiento(false);
+                estadoConsentimiento.text = "Analítica desactivada.";
+            });
+            Boton(consentimiento, "Guía completada", () =>
+            {
+                Telemetria.Registrar("tutorial_completado");
+                guia.text = "Guía completada.";
+            });
+            Boton(origen.transform.parent, "Temporada y evento", () =>
+            {
+                ventanaLiveOps.SetActive(true);
+                estadoConsentimiento.text = Telemetria.Permitida ? "Analítica habilitada." : "Analítica opcional de uso de juego.";
+                if (actualizarEvento == null) actualizarEvento = StartCoroutine(ActualizarEvento());
+                _ = ConsultarRankingAsync();
+            }).transform.SetSiblingIndex(2);
+            ventanaLiveOps.SetActive(false);
             ventana.SetActive(false);
+        }
+
+        private IEnumerator ActualizarEvento()
+        {
+            while (ventanaLiveOps.activeSelf)
+            {
+                if (AuthenticationService.Instance.IsSignedIn)
+                {
+                    var jugador = AuthenticationService.Instance.PlayerId;
+                    var consulta = LiveOpsCliente.ConsultarEvento();
+                    yield return new WaitUntil(() => consulta.IsCompleted);
+                    if (AuthenticationService.Instance.PlayerId == jugador && consulta.Status == TaskStatus.RanToCompletion)
+                    {
+                        var evento = consulta.Result;
+                        finEventoLocal = evento.activo ? Time.realtimeSinceStartupAsDouble + evento.segundosRestantes : 0;
+                        nombreEvento = evento.activo
+                            ? $"{evento.campana.nombre} · descuento {evento.campana.descuentoTienda:P0} · daño ×{evento.campana.multiplicadorDano:0.##}"
+                            : "No hay una campaña activa.";
+                    }
+                    else
+                    {
+                        _ = consulta.Exception;
+                        finEventoLocal = 0;
+                        nombreEvento = "Campaña no disponible.";
+                    }
+                }
+                else
+                {
+                    finEventoLocal = 0;
+                    nombreEvento = "Inicia sesión para consultar la campaña.";
+                }
+                for (int segundo = 0; segundo < 15 && ventanaLiveOps.activeSelf; segundo++)
+                {
+                    var restantes = Math.Max(0, finEventoLocal - Time.realtimeSinceStartupAsDouble);
+                    textoEvento.text = restantes > 0 ? $"{nombreEvento} · {TimeSpan.FromSeconds(restantes):d\\.hh\\:mm\\:ss}" :
+                        finEventoLocal > 0 ? "Campaña finalizada." : nombreEvento;
+                    yield return new WaitForSecondsRealtime(1);
+                }
+            }
+            actualizarEvento = null;
+        }
+
+        private async Task ConsultarRankingAsync()
+        {
+            if (!AuthenticationService.Instance.IsSignedIn)
+            {
+                textoRanking.text = "Inicia sesión para consultar la temporada.";
+                return;
+            }
+            var jugador = AuthenticationService.Instance.PlayerId;
+            textoRanking.text = "Cargando temporada…";
+            try
+            {
+                var ranking = await LiveOpsCliente.ConsultarTemporada();
+                if (AuthenticationService.Instance.PlayerId == jugador) textoRanking.text = ranking.Formato();
+            }
+            catch (Exception) { textoRanking.text = "Clasificación no disponible."; }
+        }
+
+        private async Task ReclamarBienvenidaAsync()
+        {
+            if (!AuthenticationService.Instance.IsSignedIn) return;
+            var jugador = AuthenticationService.Instance.PlayerId;
+            try
+            {
+                var resultado = await LiveOpsCliente.ReclamarBonus();
+                if (AuthenticationService.Instance.PlayerId != jugador) return;
+                textoBonus.text = resultado.mensaje;
+                if (resultado.exito) await economia.CargarEconomia();
+            }
+            catch (Exception) { textoBonus.text = "No se pudo confirmar el bonus."; }
         }
 
         private async void Abrir()
@@ -238,6 +362,12 @@ namespace Cloud2026.Services
                         salida.text = "Primero vuelve a elegir el rival del combate pendiente.";
                         return;
                     }
+                    if (!string.Equals(primerCombateJugador, jugador, StringComparison.Ordinal))
+                    {
+                        primerCombateJugador = jugador;
+                        Telemetria.Registrar("primer_combate_iniciado");
+                    }
+                    Telemetria.Registrar("combate_iniciado");
                     argumentos = new Dictionary<string, object>
                     {
                         ["equipo"] = operacion.Equipo, ["idRival"] = operacion.Rival, ["idOperacion"] = operacion.Id
@@ -256,6 +386,9 @@ namespace Cloud2026.Services
                     return;
                 }
 
+                if (!resultado.repeticion && !resultado.repetida)
+                    Telemetria.Registrar(resultado.victoria ? "combate_ganado" : "combate_perdido",
+                        ("nivel", resultado.nivelCuenta));
                 var determinismo = resultado.repeticion && previo != null && jugadorPrevio == jugador
                     ? (MismoBattleLog(previo, resultado) ? " | battle log idéntico" : " | battle log distinto") : "";
                 if (!resultado.repeticion && economia != null)
@@ -389,7 +522,7 @@ namespace Cloud2026.Services
         {
             public bool exito, victoria, repeticion, repetida, reintentar;
             public string mensaje, idRival, fechaUtc, idOperacion;
-            public int semilla, premio, saldo, experiencia, nivelCuenta;
+            public int semilla, premio, saldo, experiencia, nivelCuenta, puestoEnRanking;
             public List<ProgresionCliente.NivelHeroe> heroesQueSubieron;
             public ProgresionCliente.Botin botin;
             public List<Unidad> equipoPropio, equipoRival;

@@ -11,7 +11,7 @@ using Unity.Services.CloudSave.Model;
 
 namespace Tienda;
 
-public sealed partial class TiendaModule(IGameApiClient api)
+public sealed partial class TiendaModule(IGameApiClient api, Microsoft.Extensions.Logging.ILogger<TiendaModule>? logger = null)
 {
     private const string Saldos = "saldos";
     private const string Inventario = "inventario";
@@ -57,9 +57,12 @@ public sealed partial class TiendaModule(IGameApiClient api)
     }
 
     [CloudCodeFunction("ComprarHeroe")]
-    public async Task<ResultadoCompra> ComprarHeroe(IExecutionContext context, string idCompra, string idOperacion)
+    public Task<ResultadoCompra> ComprarHeroe(IExecutionContext context, string idCompra, string idOperacion) =>
+        MedirAsync("ComprarHeroe", idOperacion, () => ProcesarCompra(context, idCompra, idOperacion), x => x.Exito);
+
+    private async Task<ResultadoCompra> ProcesarCompra(IExecutionContext context, string idCompra, string idOperacion)
     {
-        if (string.IsNullOrWhiteSpace(idCompra) || !Guid.TryParseExact(idOperacion, "D", out var operacion))
+        if (!IdValido(idCompra) || !Guid.TryParseExact(idOperacion, "D", out var operacion))
             return ResultadoCompra.Rechazo("Identificadores de compra u operación inválidos.");
 
         var items = await LeerEstado(context);
@@ -81,9 +84,12 @@ public sealed partial class TiendaModule(IGameApiClient api)
             (!item.apilable && compra.entregaCantidad != 1))
             return ResultadoCompra.Rechazo("La compra no está disponible.");
 
+        var evento = LeerCampana(catalogo[Campana]);
+        compra = compra with { cuestaCantidad = PrecioConDescuento(evento, DateTimeOffset.UtcNow, item.id, compra.cuestaCantidad) };
         var saldos = Convertir<SaldosJugador>(items[Saldos].Value);
         var inventario = Convertir<InventarioJugador>(items[Inventario].Value);
-        var resultado = AplicarCompra(compra, item, saldos, inventario);
+        var resultado = AplicarCompra(compra, item, saldos, inventario) with
+        { Precio = compra.cuestaCantidad, Moneda = compra.cuestaMoneda, Item = item.id };
         if (!resultado.Exito)
             return resultado;
 
@@ -160,10 +166,12 @@ public sealed partial class TiendaModule(IGameApiClient api)
     {
         var respuesta = await api.RemoteConfigSettings.AssignSettingsGetAsync(
             context, context.AccessToken, context.ProjectId, context.EnvironmentId,
-            null!, new List<string> { Catalogo });
+            null!, new List<string> { Catalogo, Campana });
         var settings = Convertir<JObject>(respuesta.Data.Configs.Settings);
         var valor = settings[Catalogo];
-        return valor == null ? new JObject() : Convertir<JObject>(valor);
+        var catalogo = valor == null ? new JObject() : Convertir<JObject>(valor);
+        if (settings[Campana] != null) catalogo[Campana] = settings[Campana]!.DeepClone();
+        return catalogo;
     }
 
     private Task Guardar(IExecutionContext context, List<SetItemBody> datos) =>
@@ -192,7 +200,7 @@ public sealed class MonedaSaldo(string id, int cantidad)
 
 public sealed record Operacion(Guid Id, string IdCompra, ResultadoCompra? Resultado);
 public sealed record ResultadoCompra(
-    bool Exito, bool Repetida, bool Reintentar, string Mensaje, int Saldo = 0, string Moneda = "", string Item = "")
+    bool Exito, bool Repetida, bool Reintentar, string Mensaje, int Saldo = 0, string Moneda = "", string Item = "", int Precio = 0)
 {
     public static ResultadoCompra Rechazo(string mensaje) => new(false, false, false, mensaje);
 }

@@ -31,6 +31,7 @@ namespace Cloud2026.Services
             public bool Reintentar { get; set; }
             public string Mensaje { get; set; }
             public int Saldo { get; set; }
+            public int Precio { get; set; }
             public string Moneda { get; set; }
             public string Item { get; set; }
         }
@@ -60,6 +61,7 @@ namespace Cloud2026.Services
             Mostrar("Cargando economía protegida…");
             try
             {
+                Telemetria.SesionIniciada();
                 var hora = await CloudCodeService.Instance.CallModuleEndpointAsync<HoraServidor>(
                     Modulo, "HoraDelServidor", null);
                 Debug.Log($"[Lab 7] Hora del servidor: {hora.HoraUtc} | Entorno: {hora.EnvironmentId} | Jugador: {hora.PlayerId}");
@@ -85,9 +87,15 @@ namespace Cloud2026.Services
             }
         }
 
-        public void ComprarGuerrero() => _ = RealizarCompra("COMPRA_GUERRERO");
-        public void ComprarCajaBasica() => _ = RealizarCompra("COMPRA_CAJA_BASICA");
-        public void ComprarMago() => _ = RealizarCompra("COMPRA_MAGO");
+        public void ComprarGuerrero() => DesdeTienda("COMPRA_GUERRERO");
+        public void ComprarCajaBasica() => DesdeTienda("COMPRA_CAJA_BASICA");
+        public void ComprarMago() => DesdeTienda("COMPRA_MAGO");
+
+        private void DesdeTienda(string compra)
+        {
+            Telemetria.Registrar("tienda_abierta");
+            _ = RealizarCompra(compra);
+        }
 
         public async Task<bool> RealizarCompra(string idCompra)
         {
@@ -135,6 +143,14 @@ namespace Cloud2026.Services
 
                 if (!resultado.Reintentar)
                     pendientes.Remove(jugador);
+                if (SesionActual(jugador) && !resultado.Repetida && !resultado.Reintentar)
+                {
+                    if (resultado.Exito && idCompra != "COMPRA_CAJA_BASICA")
+                        Telemetria.Registrar("personaje_comprado", ("personaje", resultado.Item ?? ""),
+                            ("precio", resultado.Precio), ("moneda", resultado.Moneda ?? ""));
+                    else if (resultado.Mensaje?.StartsWith("Te faltan", StringComparison.Ordinal) == true)
+                        Telemetria.Registrar("compra_fallida_sin_fondos", ("saldo", resultado.Saldo));
+                }
                 string mensaje = resultado.Repetida ? "Compra ya confirmada por el servidor." : resultado.Mensaje;
                 Debug.Log($"[Lab 7] {idCompra}: {mensaje}");
                 try

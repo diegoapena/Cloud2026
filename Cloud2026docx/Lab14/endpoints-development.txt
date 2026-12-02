@@ -1,0 +1,622 @@
+Fetching module spec...
+openapi: 3.0.1
+info:
+  title: Tienda OpenApi Specification
+  version: 1.0.0
+servers:
+  - url: https://cloud-code.services.api.unity.com/v1/projects/9b00fa35-7258-45b5-bb26-26becbe403fd/modules/Tienda
+paths:
+  /ResolverCombate:
+    post:
+      description: ResolverCombate POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+                  properties:
+                    equipo:
+                      type: array
+                      items:
+                        type: string
+                    idRival:
+                      type: string
+                    idOperacion:
+                      type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.ResultadoCombate'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /RepetirCombate:
+    post:
+      description: RepetirCombate POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.ResultadoCombate'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /VistaEvento:
+    post:
+      description: VistaEvento POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.VistaCampana'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /ReclamarBonusBienvenida:
+    post:
+      description: ReclamarBonusBienvenida POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.ResultadoNodo'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /DesbloquearNodo:
+    post:
+      description: DesbloquearNodo POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+                  properties:
+                    idNodo:
+                      type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.ResultadoNodo'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /VistaTemporada:
+    post:
+      description: VistaTemporada POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.TemporadaRanking'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /BuscarRival:
+    post:
+      description: BuscarRival POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.BusquedaRival'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /HoraDelServidor:
+    post:
+      description: HoraDelServidor POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    type: object
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /InicializarEconomia:
+    post:
+      description: InicializarEconomia POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    type: boolean
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+  /ComprarHeroe:
+    post:
+      description: ComprarHeroe POST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                params:
+                  type: object
+                  properties:
+                    idCompra:
+                      type: string
+                    idOperacion:
+                      type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  output:
+                    $ref: '#/components/schemas/Tienda.ResultadoCompra'
+    x-class-name: Tienda.TiendaModule
+    x-access-type: Global
+components:
+  schemas:
+    Tienda.ResultadoCombate:
+      properties:
+        exito:
+          type: boolean
+        victoria:
+          type: boolean
+        repeticion:
+          type: boolean
+        mensaje:
+          type: string
+        idRival:
+          type: string
+        semilla:
+          type: integer
+          format: int32
+        equipoPropio:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.Combatiente'
+        equipoRival:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.Combatiente'
+        battleLog:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.AccionCombate'
+        premio:
+          type: integer
+          format: int32
+        saldo:
+          type: integer
+          format: int32
+        fechaUtc:
+          type: string
+        idOperacion:
+          type: string
+        repetida:
+          type: boolean
+        reintentar:
+          type: boolean
+        experiencia:
+          type: integer
+          format: int32
+        nivelCuenta:
+          type: integer
+          format: int32
+        heroesQueSubieron:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.NivelHeroe'
+        botin:
+          $ref: '#/components/schemas/Tienda.PremioBotin'
+        puestoEnRanking:
+          type: integer
+          format: int32
+    Tienda.Combatiente:
+      properties:
+        id:
+          type: string
+        vida:
+          type: integer
+          format: int32
+        ataque:
+          type: integer
+          format: int32
+        defensa:
+          type: integer
+          format: int32
+        velocidad:
+          type: integer
+          format: int32
+    Tienda.AccionCombate:
+      properties:
+        turno:
+          type: integer
+          format: int32
+        atacante:
+          type: string
+        objetivo:
+          type: string
+        atacantePropio:
+          type: boolean
+        indiceAtacante:
+          type: integer
+          format: int32
+        indiceObjetivo:
+          type: integer
+          format: int32
+        dano:
+          type: integer
+          format: int32
+        vidaRestante:
+          type: integer
+          format: int32
+    Tienda.NivelHeroe:
+      properties:
+        id:
+          type: string
+        nivel:
+          type: integer
+          format: int32
+        experiencia:
+          type: integer
+          format: int32
+    Tienda.PremioBotin:
+      properties:
+        id:
+          type: string
+        tipo:
+          type: string
+        cantidad:
+          type: integer
+          format: int32
+        peso:
+          type: integer
+          format: int32
+    Tienda.VistaCampana:
+      properties:
+        campana:
+          $ref: '#/components/schemas/Tienda.ConfigEvento'
+        activo:
+          type: boolean
+        segundosRestantes:
+          type: integer
+          format: int64
+    Tienda.ConfigEvento:
+      properties:
+        activo:
+          type: boolean
+        id:
+          type: string
+        nombre:
+          type: string
+        inicioUtc:
+          $ref: '#/components/schemas/System.DateTimeOffset'
+        finUtc:
+          $ref: '#/components/schemas/System.DateTimeOffset'
+        multiplicadorDano:
+          type: number
+          format: decimal
+        descuentoTienda:
+          type: number
+          format: decimal
+        heroesEspeciales:
+          type: array
+          items:
+            type: string
+        botinExclusivo:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.PremioBotin'
+    System.DateTimeOffset:
+      properties:
+        DateTime:
+          type: string
+          format: date-time
+        UtcDateTime:
+          type: string
+          format: date-time
+        LocalDateTime:
+          type: string
+          format: date-time
+        Date:
+          type: string
+          format: date-time
+        Day:
+          type: integer
+          format: int32
+        DayOfWeek:
+          $ref: '#/components/schemas/System.DayOfWeek'
+        DayOfYear:
+          type: integer
+          format: int32
+        Hour:
+          type: integer
+          format: int32
+        Millisecond:
+          type: integer
+          format: int32
+        Microsecond:
+          type: integer
+          format: int32
+        Nanosecond:
+          type: integer
+          format: int32
+        Minute:
+          type: integer
+          format: int32
+        Month:
+          type: integer
+          format: int32
+        Offset:
+          $ref: '#/components/schemas/System.TimeSpan'
+        TotalOffsetMinutes:
+          type: integer
+          format: int32
+        Second:
+          type: integer
+          format: int32
+        Ticks:
+          type: integer
+          format: int64
+        UtcTicks:
+          type: integer
+          format: int64
+        TimeOfDay:
+          $ref: '#/components/schemas/System.TimeSpan'
+        Year:
+          type: integer
+          format: int32
+    System.DayOfWeek:
+      enum:
+        - Sunday
+        - Monday
+        - Tuesday
+        - Wednesday
+        - Thursday
+        - Friday
+        - Saturday
+      x-enum-values:
+        Sunday: '0'
+        Monday: '1'
+        Tuesday: '2'
+        Wednesday: '3'
+        Thursday: '4'
+        Friday: '5'
+        Saturday: '6'
+    System.TimeSpan:
+      properties:
+        Ticks:
+          type: integer
+          format: int64
+        Days:
+          type: integer
+          format: int32
+        Hours:
+          type: integer
+          format: int32
+        Milliseconds:
+          type: integer
+          format: int32
+        Microseconds:
+          type: integer
+          format: int32
+        Nanoseconds:
+          type: integer
+          format: int32
+        Minutes:
+          type: integer
+          format: int32
+        Seconds:
+          type: integer
+          format: int32
+        TotalDays:
+          type: number
+          format: double
+        TotalHours:
+          type: number
+          format: double
+        TotalMilliseconds:
+          type: number
+          format: double
+        TotalMicroseconds:
+          type: number
+          format: double
+        TotalNanoseconds:
+          type: number
+          format: double
+        TotalMinutes:
+          type: number
+          format: double
+        TotalSeconds:
+          type: number
+          format: double
+    Tienda.ResultadoNodo:
+      properties:
+        exito:
+          type: boolean
+        mensaje:
+          type: string
+        saldo:
+          type: integer
+          format: int32
+    Tienda.TemporadaRanking:
+      properties:
+        top:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.FilaRanking'
+        propia:
+          $ref: '#/components/schemas/Tienda.FilaRanking'
+        vecinos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.FilaRanking'
+        cierreUtc:
+          type: string
+        segundosRestantes:
+          type: integer
+          format: int64
+        premio:
+          type: string
+    Tienda.FilaRanking:
+      properties:
+        nombre:
+          type: string
+        puesto:
+          type: integer
+          format: int32
+        trofeos:
+          type: integer
+          format: int32
+        nivel:
+          type: string
+    Tienda.BusquedaRival:
+      properties:
+        hubo:
+          type: boolean
+        mensaje:
+          type: string
+        nivel:
+          type: integer
+          format: int32
+        minimo:
+          type: integer
+          format: int32
+        maximo:
+          type: integer
+          format: int32
+        consultas:
+          type: integer
+          format: int32
+        lecturasConsumidas:
+          type: integer
+          format: int32
+        candidatos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tienda.RivalEncontrado'
+    Tienda.RivalEncontrado:
+      properties:
+        playerId:
+          type: string
+        nombre:
+          type: string
+        nivel:
+          type: integer
+          format: int32
+    Tienda.ResultadoCompra:
+      properties:
+        Exito:
+          type: boolean
+        Repetida:
+          type: boolean
+        Reintentar:
+          type: boolean
+        Mensaje:
+          type: string
+        Saldo:
+          type: integer
+          format: int32
+        Moneda:
+          type: string
+        Item:
+          type: string
+        Precio:
+          type: integer
+          format: int32
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - { }

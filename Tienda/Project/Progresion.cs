@@ -20,6 +20,7 @@ public sealed partial class TiendaModule
     [CloudCodeFunction("DesbloquearNodo")]
     public async Task<ResultadoNodo> DesbloquearNodo(IExecutionContext context, string idNodo)
     {
+        if (!IdValido(idNodo)) return new(false, "Identificador de nodo inválido.");
         var cfg = await api.RemoteConfigSettings.AssignSettingsGetAsync(context, context.AccessToken,
             context.ProjectId, context.EnvironmentId, null!, new List<string> { ProgresionConfig });
         var reglas = ConfigurarProgresion(Convertir<JObject>(cfg.Data.Configs.Settings)[ProgresionConfig]);
@@ -109,7 +110,7 @@ public sealed record ReglaNiveles(int maximo = 10, int costoBase = 100);
 public sealed class ReglaBotin { public List<PremioBotin> premios { get; init; } = new(); }
 public sealed record PremioBotin(string id, string tipo, int cantidad, int peso);
 public sealed record NodoProgresion(string id, int nivelMinimo, int costo, List<string> requiere);
-public sealed record PerfilProgresion(int nivel, int experiencia, List<string> nodos);
+public sealed record PerfilProgresion(int nivel, int experiencia, List<string> nodos, bool bonoBienvenida = false);
 public sealed record NivelHeroe(string id, int nivel = 1, int experiencia = 0);
 public sealed record NivelAplicado(int nivel, int experiencia, int subidas);
 public sealed record ResultadoNodo(bool exito, string mensaje, int saldo = 0);

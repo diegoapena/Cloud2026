@@ -1,0 +1,12 @@
+Deploying files...
+Deploying Access Files...
+Successfully deployed the following files:
+    'G:\ProyectosUnity\Cloud2026\Tienda\S11-politica-ranking.ac'
+
+Failed to deploy:
+    'G:\ProyectosUnity\Cloud2026\Tienda\trofeos_dvsc.lb' - Status: Failed to deploy - Error calling CreateLeaderboard: {"code":1000,"detail":"An unknown server error occurred","instance":null,"requestId":"81560469-6922-4c35-ab08-3a331c0c9170","status":500,"title":"Error","type":"problems/basic"}
+
+Created:
+    'Cloud2026RankingSoloServidor' in 'G:\ProyectosUnity\Cloud2026\Tienda\S11-politica-ranking.ac'
+    'G:\ProyectosUnity\Cloud2026\Tienda\trofeos_dvsc.lb' - Status: Failed to deploy - Error calling CreateLeaderboard: {"code":1000,"detail":"An unknown server error occurred","instance":null,"requestId":"81560469-6922-4c35-ab08-3a331c0c9170","status":500,"title":"Error","type":"problems/basic"}
+

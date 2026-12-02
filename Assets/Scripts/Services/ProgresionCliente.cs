@@ -14,6 +14,7 @@ namespace Cloud2026.Services
         {
             public int nivel = 1;
             public int experiencia;
+            public bool bonoBienvenida;
             public List<string> nodos = new();
         }
 
